@@ -28,8 +28,9 @@
 #
 services:
   gateway:
-    build: .
-    image: hermes-agent
+    # Upstream's published slim image, pinned to the release tag. Building on
+    # the VPS took 35+ min and pushed it into swap. Upgrade = bump this tag.
+    image: nousresearch/hermes-agent:v1.0.7
     container_name: hermes
     restart: unless-stopped
     # Join only the `coolify` external network — that's where Coolify's
@@ -37,14 +38,8 @@ services:
     # The dashboard runs inside this container (s6 slot, HERMES_DASHBOARD=1):
     # the gateway hands it a 127.0.0.1 api_origin, which a separate
     # container never reaches ("archive failed: owner unreachable").
-    # pull_policy: never keeps Coolify's pre-deploy `docker compose pull
-    # --ignore-buildable` step from trying to fetch `hermes-agent` from
-    # Docker Hub — the image is built locally and never published there.
-    # compose 29.x's `--ignore-buildable` flag misses services that have
-    # both `image:` and `build:`, so the explicit policy is needed.
     networks:
       - coolify
-    pull_policy: never
     ports:
       - "3000:3000"
       - "8443:8443"
