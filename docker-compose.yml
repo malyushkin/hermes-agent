@@ -30,7 +30,7 @@ services:
   gateway:
     # Upstream's published slim image, pinned to the release tag. Building on
     # the VPS took 35+ min and pushed it into swap. Upgrade = bump this tag.
-    image: nousresearch/hermes-agent:v1.0.7
+    image: nousresearch/hermes-agent:v1.1.1
     container_name: hermes
     restart: unless-stopped
     # Join only the `coolify` external network — that's where Coolify's
